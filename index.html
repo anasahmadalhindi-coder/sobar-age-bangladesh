@@ -195,5 +195,22 @@ footer p {
   <p>© 2026 SAB. All Rights Reserved.</p>
 </footer>
 
+<!-- SAB Supabase Connection -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+  const SAB_CONFIG = {
+    url: "https://prvskmaalplfylqwmvuh.supabase.co",
+    key: "sb_publishable_w4t5hJPinbCV0XEAT2qDDQ_oUgHrvUH"
+  };
+
+  window.SAB = window.supabase.createClient(
+    SAB_CONFIG.url,
+    SAB_CONFIG.key
+  );
+
+  console.log("SAB connection initialized");
+</script>
+
 </body>
 </html>
