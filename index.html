@@ -468,16 +468,50 @@ footer p {
     '.search input[type="search"]'
   );
 
+  
+  // SAB SMART PARTIAL SEARCH
+  function normalizeSearchText(value) {
+    return value
+      .toLocaleLowerCase("bn")
+      .normalize("NFKC")
+      .replace(/[\s\p{P}\p{S}]/gu, "");
+  }
+
+  // Search letters must appear in the same order,
+  // but they do not need to be next to each other.
+  function smartMatch(title, query) {
+    const text = Array.from(normalizeSearchText(title));
+    const search = Array.from(normalizeSearchText(query));
+
+    if (search.length === 0) return true;
+
+    let position = 0;
+
+    for (const letter of search) {
+      const found = text.indexOf(letter, position);
+
+      if (found === -1) return false;
+
+      position = found + 1;
+    }
+
+    return true;
+  }
+
   if (searchInput) {
     searchInput.addEventListener("input", () => {
-      const query = searchInput.value.trim().toLowerCase();
+      const query = searchInput.value.trim();
 
       cards.forEach(card => {
-        const title = card.textContent.toLowerCase();
-        card.style.display = title.includes(query) ? "" : "none";
+        const title = card.textContent.trim();
+
+        card.style.display =
+          smartMatch(title, query) ? "" : "none";
       });
     });
   }
+  // END SAB SMART SEARCH
+
 
   window.addEventListener("hashchange", renderPage);
 
