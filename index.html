@@ -212,5 +212,281 @@ footer p {
   console.log("SAB connection initialized");
 </script>
 
+<!-- SAB DYNAMIC PAGE SYSTEM v1 -->
+<style>
+  #sab-page-root {
+    display: none;
+    padding: 18px 15px 30px;
+    background: #f4f6fa;
+    min-height: 65vh;
+  }
+
+  #sab-page-root .sab-back {
+    background: #102b50;
+    color: white;
+    border: 0;
+    border-radius: 9px;
+    padding: 11px 18px;
+    font-size: 15px;
+    cursor: pointer;
+  }
+
+  #sab-page-root .sab-page-card {
+    background: white;
+    border-radius: 14px;
+    padding: 19px;
+    margin-top: 16px;
+    box-shadow: 0 3px 12px #0000000c;
+  }
+
+  #sab-page-root h2 {
+    color: #102b50;
+    margin: 15px 0 8px;
+  }
+
+  #sab-page-root p {
+    color: #667085;
+    line-height: 1.7;
+  }
+
+  #sab-page-root .sab-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 15px;
+  }
+
+  #sab-page-root .sab-tag {
+    background: #eaf0f8;
+    color: #102b50;
+    padding: 9px 13px;
+    border-radius: 20px;
+    font-size: 13px;
+  }
+
+  .card {
+    cursor: pointer;
+    transition: transform .2s, box-shadow .2s;
+  }
+
+  .card:focus {
+    outline: 3px solid #ff9b38;
+    outline-offset: 3px;
+  }
+
+  .card:active {
+    transform: scale(.97);
+  }
+
+  #sab-home-search {
+    margin-top: 10px;
+  }
+</style>
+
+<div id="sab-page-root"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  const pages = [
+    {
+      name: "কেনাকাটা",
+      slug: "shopping",
+      description: "বাংলাদেশের বিভিন্ন বিক্রেতার পণ্য এক জায়গায় খুঁজে দেখুন।",
+      tags: ["ইলেকট্রনিক্স", "পোশাক", "খাদ্যপণ্য", "ঘর ও আসবাব", "অন্যান্য"]
+    },
+    {
+      name: "বিক্রি",
+      slug: "sell",
+      description: "নিজের পণ্য প্রকাশ করে ক্রেতাদের কাছে পৌঁছে দিন।",
+      tags: ["নতুন পণ্য", "ব্যবহৃত পণ্য", "দোকান", "আমার পণ্য"]
+    },
+    {
+      name: "টিউশনি",
+      slug: "tuition",
+      description: "শিক্ষার্থী ও শিক্ষকদের জন্য টিউশনির সুযোগ খুঁজুন।",
+      tags: ["শিক্ষক খুঁজুন", "টিউশনি খুঁজুন", "অনলাইন টিউশনি", "ক্লাসভিত্তিক"]
+    },
+    {
+      name: "বাসা ভাড়া",
+      slug: "rent",
+      description: "বাংলাদেশের বিভিন্ন এলাকার বাসা ও ফ্ল্যাট ভাড়ার তথ্য।",
+      tags: ["ফ্ল্যাট", "পরিবারের বাসা", "ব্যাচেলর", "সাবলেট", "বাসা পোস্ট করুন"]
+    },
+    {
+      name: "মুসলিম পাত্র-পাত্রী",
+      slug: "marriage",
+      description: "বিয়ের উদ্দেশ্যে উপযুক্ত পাত্র-পাত্রী খোঁজার ব্যবস্থা।",
+      tags: ["পাত্র খুঁজুন", "পাত্রী খুঁজুন", "বায়োডাটা"]
+    },
+    {
+      name: "মিস্ত্রি, ইলেকট্রিশিয়ান ও স্থানীয় সেবা",
+      slug: "services",
+      description: "আপনার এলাকার দক্ষ কারিগর ও সেবাদাতা খুঁজুন।",
+      tags: ["ইলেকট্রিশিয়ান", "প্লাম্বার", "রাজমিস্ত্রি", "এসি সার্ভিস", "অন্যান্য"]
+    },
+    {
+      name: "চাকরি",
+      slug: "jobs",
+      description: "চাকরির বিজ্ঞপ্তি খুঁজুন এবং চাকরির তথ্য প্রকাশ করুন।",
+      tags: ["সরকারি চাকরি", "বেসরকারি চাকরি", "পার্টটাইম", "চাকরি পোস্ট"]
+    },
+    {
+      name: "রক্তদাতা",
+      slug: "blood",
+      description: "রক্তদাতা খুঁজতে এবং রক্তদানের অনুরোধ জানাতে পারবেন।",
+      tags: ["রক্তদাতা খুঁজুন", "রক্তের অনুরোধ", "জেলা", "রক্তের গ্রুপ"]
+    },
+    {
+      name: "গাড়ি ভাড়া",
+      slug: "vehicles",
+      description: "যাতায়াত ও মালামাল পরিবহনের জন্য গাড়ির তথ্য খুঁজুন।",
+      tags: ["কার", "মাইক্রোবাস", "পিকআপ", "অন্যান্য"]
+    },
+    {
+      name: "জরুরি তথ্য",
+      slug: "emergency",
+      description: "প্রয়োজনীয় জরুরি সেবা ও যোগাযোগের তথ্য।",
+      tags: ["ফায়ার সার্ভিস", "হাসপাতাল", "অ্যাম্বুলেন্স", "পুলিশ", "জাতীয় জরুরি সেবা"]
+    },
+    {
+      name: "হারানো ও খুজেপাওয়া",
+      slug: "lost-found",
+      description: "হারানো ও পাওয়া জিনিসের তথ্য প্রকাশ ও খুঁজে দেখুন।",
+      tags: ["হারানো জিনিস", "পাওয়া জিনিস", "ঘোষণা"]
+    }
+  ];
+
+  const root = document.getElementById("sab-page-root");
+  const cards = document.querySelectorAll(".grid .card");
+  const homeElements = [
+    document.querySelector(".search"),
+    document.querySelector(".intro"),
+    document.querySelector(".grid")
+  ];
+
+  if (!root || cards.length === 0) {
+    console.error("SAB page system: homepage elements not found.");
+    return;
+  }
+
+  function goHome() {
+    location.hash = "/";
+  }
+
+  function openPage(page) {
+    location.hash = "/category/" + page.slug;
+  }
+
+  function renderPage() {
+    const route = location.hash.replace(/^#\/?/, "");
+    const match = route.match(/^category\/([a-z-]+)$/);
+
+    if (!match) {
+      root.style.display = "none";
+      homeElements.forEach(el => {
+        if (el) el.style.display = "";
+      });
+      return;
+    }
+
+    const page = pages.find(item => item.slug === match[1]);
+
+    if (!page) {
+      goHome();
+      return;
+    }
+
+    homeElements.forEach(el => {
+      if (el) el.style.display = "none";
+    });
+
+    root.style.display = "block";
+
+    root.innerHTML = `
+      <button class="sab-back" id="sab-back-home">
+        ← হোমপেজে ফিরে যান
+      </button>
+
+      <div class="sab-page-card">
+        <small>SAB / বিভাগ</small>
+        <h2>${page.name}</h2>
+        <p>${page.description}</p>
+
+        <h3>এই বিভাগের সেবাসমূহ</h3>
+
+        <div class="sab-tags">
+          ${page.tags.map(tag =>
+            `<span class="sab-tag">${tag}</span>`
+          ).join("")}
+        </div>
+      </div>
+
+      <div class="sab-page-card">
+        <h3>আরও সুবিধা আসছে</h3>
+        <p>
+          এই বিভাগের পোস্ট, সার্চ, ফিল্টার,
+          নতুন পোস্ট প্রকাশ, ছবি ও ভিডিও আপলোড
+          এবং ব্যবহারকারীর কার্যক্রম পরবর্তী
+          উন্নয়ন ধাপে যুক্ত হবে।
+        </p>
+      </div>
+    `;
+
+    document.getElementById("sab-back-home")
+      .addEventListener("click", goHome);
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  cards.forEach(card => {
+    const heading = card.querySelector("h3");
+    if (!heading) return;
+
+    const page = pages.find(item =>
+      item.name === heading.textContent.trim()
+    );
+
+    if (!page) return;
+
+    card.setAttribute("role", "link");
+    card.setAttribute("tabindex", "0");
+    card.setAttribute("aria-label", page.name + " বিভাগ খুলুন");
+
+    card.addEventListener("click", () => openPage(page));
+
+    card.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openPage(page);
+      }
+    });
+  });
+
+  const searchInput = document.querySelector(
+    '.search input[type="search"]'
+  );
+
+  if (searchInput) {
+    searchInput.addEventListener("input", () => {
+      const query = searchInput.value.trim().toLowerCase();
+
+      cards.forEach(card => {
+        const title = card.textContent.toLowerCase();
+        card.style.display = title.includes(query) ? "" : "none";
+      });
+    });
+  }
+
+  window.addEventListener("hashchange", renderPage);
+
+  renderPage();
+
+  console.log("SAB Dynamic Page System initialized.");
+})();
+</script>
+<!-- END SAB DYNAMIC PAGE SYSTEM -->
+
 </body>
 </html>
