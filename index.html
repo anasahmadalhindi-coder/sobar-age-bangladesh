@@ -3,110 +3,165 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#102b50">
-<title>SAB | সবার আগে বাংলাদেশ</title>
+<meta name="theme-color" content="#006a4e">
+<title>সবার আগে বাংলাদেশ | SAB</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-* {
-  box-sizing: border-box;
+:root {
+  --green:#006a4e;
+  --red:#f42a41;
+  --white:#ffffff;
+  --bg:#f4f8f6;
+  --text:#18332b;
 }
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f4f6fa;
-  color: #172b46;
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,"Noto Sans Bengali",sans-serif;
+ background:var(--bg);
+ color:var(--text);
 }
-header {
-  background: #102b50;
-  color: white;
-  padding: 22px 16px;
-  text-align: center;
+button,input{font:inherit}
+button{cursor:pointer}
+header{
+ background:var(--green);
+ color:white;
+ padding:15px;
+ position:sticky;
+ top:0;
+ z-index:10;
+ box-shadow:0 2px 10px #0002;
 }
-.logo {
-  font-size: 36px;
-  font-weight: 900;
-  letter-spacing: 2px;
+.top{
+ max-width:1100px;
+ margin:auto;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
 }
-.logo span {
-  color: #ff9b38;
+.brand{font-size:20px;font-weight:bold}
+.brand small{display:block;font-size:11px;letter-spacing:2px}
+.actions{display:flex;gap:7px;flex-wrap:wrap}
+.btn{
+ border:0;
+ padding:10px 13px;
+ border-radius:9px;
+ background:white;
+ color:var(--green);
+ font-weight:bold;
 }
-header h1 {
-  font-size: 20px;
-  margin: 7px 0;
+.red{background:var(--red);color:white}
+.hero{
+ background:var(--green);
+ color:white;
+ padding:38px 18px 45px;
+ text-align:center;
 }
-header p {
-  font-size: 12px;
-  color: #dce6f3;
-  margin: 5px 0;
+.hero h1{font-size:30px;margin:8px}
+.hero p{line-height:1.8}
+.flag{
+ width:105px;height:65px;
+ background:#006a4e;
+ border-radius:5px;
+ margin:0 auto 18px;
+ display:grid;place-items:center;
+ box-shadow:0 3px 12px #0003;
 }
-.search {
-  padding: 16px;
-  background: white;
+.flag span{
+ width:39px;height:39px;
+ border-radius:50%;
+ background:#f42a41;
 }
-.search input {
-  width: 100%;
-  padding: 14px;
-  border: 1px solid #ddd;
-  border-radius: 10px;
-  font-size: 15px;
+.search{
+ max-width:600px;
+ margin:20px auto 0;
+ display:flex;
+ background:white;
+ border-radius:12px;
+ overflow:hidden;
+ padding:5px;
 }
-.intro {
-  padding: 18px 15px 5px;
+.search input{
+ flex:1;min-width:0;
+ border:0;outline:0;padding:12px;
 }
-.intro h2 {
-  font-size: 21px;
-  margin-bottom: 6px;
+.search button{
+ background:var(--red);color:white;
+ border:0;border-radius:8px;padding:10px 18px;
 }
-.intro p {
-  font-size: 13px;
-  color: #667085;
+main{max-width:1100px;margin:auto;padding:20px 14px}
+.section-title{
+ display:flex;justify-content:space-between;
+ align-items:center;margin:25px 0 15px;
 }
-.grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 13px;
-  padding: 14px;
+.section-title h2{font-size:21px;margin:0}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;
 }
-.card {
-  height: 145px;
-  position: relative;
-  overflow: hidden;
-  border-radius: 13px;
-  background-size: cover;
-  background-position: center;
-  box-shadow: 0 3px 10px #00000018;
+.category{
+ background:white;
+ border-radius:13px;
+ padding:18px 8px;
+ text-align:center;
+ border:1px solid #e3eee8;
+ box-shadow:0 2px 8px #00000008;
+ cursor:pointer;
 }
-.card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(0,0,0,.78),
-    rgba(0,0,0,.03)
-  );
+.category .emoji{font-size:30px}
+.category h3{font-size:14px;margin:10px 0 0}
+.category:hover{border-color:var(--green)}
+.entry{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
 }
-.card h3 {
-  position: absolute;
-  z-index: 1;
-  bottom: 9px;
-  left: 10px;
-  right: 8px;
-  color: white;
-  font-size: 14px;
-  margin: 0;
-  line-height: 1.4;
+.entry button{
+ border:0;border-radius:12px;
+ padding:20px 8px;
+ font-size:17px;font-weight:bold;
+ color:white;
+ background:var(--green);
 }
-footer {
-  background: #102b50;
-  color: white;
-  text-align: center;
-  padding: 23px 12px;
-  margin-top: 15px;
+.entry button:last-child{background:var(--red)}
+.panel{
+ background:white;padding:18px;
+ border-radius:14px;margin:20px 0;
 }
-footer p {
-  font-size: 12px;
-  color: #dce6f3;
+footer{
+ background:#064c3b;
+ color:white;text-align:center;
+ padding:25px 12px;
+ margin-top:35px;
+ line-height:1.9;
+}
+.modal{
+ display:none;position:fixed;inset:0;
+ background:#0009;z-index:30;
+ align-items:center;justify-content:center;
+ padding:15px;
+}
+.modal.show{display:flex}
+.modal-box{
+ background:white;border-radius:15px;
+ width:100%;max-width:430px;
+ padding:22px;max-height:90vh;overflow:auto;
+}
+.modal-box input,.modal-box select{
+ width:100%;padding:12px;
+ border:1px solid #ddd;border-radius:8px;
+ margin:7px 0 13px;
+}
+.modal-box button{margin:5px 3px 5px 0}
+.notice{font-size:13px;color:#64746c;line-height:1.7}
+#userStatus{font-size:12px}
+@media(min-width:650px){
+ .grid{grid-template-columns:repeat(5,1fr)}
+ .hero h1{font-size:38px}
 }
 </style>
 </head>
@@ -114,412 +169,310 @@ footer p {
 <body>
 
 <header>
-  <div class="logo">S<span>A</span>B</div>
-  <h1>সবার আগে বাংলাদেশ</h1>
-  <p>Bangladesh's Everyday Digital Platform</p>
+ <div class="top">
+  <div class="brand">
+   🇧🇩 সবার আগে বাংলাদেশ
+   <small>SOBAR AGE BANGLADESH</small>
+  </div>
+  <div class="actions">
+   <button class="btn" onclick="toggleLanguage()">EN / বাংলা</button>
+   <button class="btn red" onclick="openLogin()">অ্যাকাউন্ট</button>
+  </div>
+ </div>
 </header>
 
-<div class="search">
-  <input type="search"
-  placeholder="আপনি কী খুঁজছেন?">
-</div>
-
-<section class="intro">
-  <h2>আপনার প্রয়োজন, এক প্ল্যাটফর্মে</h2>
-  <p>বাংলাদেশের মানুষের দৈনন্দিন ডিজিটাল সেবা।</p>
+<section class="hero">
+ <div class="flag"><span></span></div>
+ <h1 id="heroTitle">সবার আগে বাংলাদেশ</h1>
+ <p id="heroText">
+ বাংলাদেশের মানুষের জন্য বাংলাদেশের নিজস্ব ডিজিটাল প্ল্যাটফর্ম।
+ </p>
+ <div class="search">
+  <input id="searchInput" placeholder="আপনি কী খুঁজছেন?">
+  <button onclick="searchItems()">খুঁজুন</button>
+ </div>
 </section>
 
-<main class="grid">
+<main>
 
-  <div class="card"
-  style="background-image:url('https://images.unsplash.com/photo- shopping')">
-    <h3>কেনাকাটা</h3>
-  </div>
+<div class="section-title">
+ <h2>🛍️ Marketplace</h2>
+</div>
 
-  <div class="card"
-  style="background-image:url('https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600')">
-    <h3>বিক্রি</h3>
-  </div>
+<div class="entry">
+ <button onclick="showCategory('shopping')">🛒 কেনাকাটা</button>
+ <button onclick="showCategory('selling')">🏪 বিক্রি করুন</button>
+</div>
 
-  <div class="card"
-  style="background-image:url('https://images.unsplash.com/photo-1509062522246-3755977927d7?w=600')">
-    <h3>টিউশনি</h3>
-  </div>
+<div class="section-title">
+ <h2>বাংলাদেশের ১০টি প্রধান বিভাগ</h2>
+</div>
 
-  <div class="card"
-  style="background-image:url('https://images.unsplash.com/photo-1600585154340-be6161a56c0a?w=600')">
-    <h3>বাসা ভাড়া</h3>
-  </div>
+<div class="grid" id="categories">
 
-  <div class="card"
-  style="background-image:url('https://images.unsplash.com/photo-1519741497674-611481863552?w=600')">
-    <h3>মুসলিম পাত্র-পাত্রী</h3>
-  </div>
+<div class="category" data-search="টিউশনি tuition">
+ <div class="emoji">📚</div><h3>টিউশনি</h3>
+</div>
 
-  <div class="card"
-  style="background-image:url('https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=600')">
-    <h3>মিস্ত্রি, ইলেকট্রিশিয়ান ও স্থানীয় সেবা</h3>
-  </div>
+<div class="category" data-search="বাসা ভাড়া house rent">
+ <div class="emoji">🏠</div><h3>বাসা ভাড়া</h3>
+</div>
 
-  <div class="card"
-  style="background-image:url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=600')">
-    <h3>চাকরি</h3>
-  </div>
+<div class="category" data-search="কেনাবেচা marketplace">
+ <div class="emoji">🛍️</div><h3>কেনাবেচা</h3>
+</div>
 
-  <div class="card"
-  style="background-image:url('https://images.unsplash.com/photo-1615461066841-6116e61058f4?w=600')">
-    <h3>রক্তদাতা</h3>
-  </div>
+<div class="category" data-search="পাত্র পাত্রী marriage">
+ <div class="emoji">💍</div><h3>পাত্র-পাত্রী</h3>
+</div>
 
-  <div class="card"
-  style="background-image:url('https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=600')">
-    <h3>গাড়ি ভাড়া</h3>
-  </div>
+<div class="category" data-search="মিস্ত্রি স্থানীয় সেবা electrician plumber">
+ <div class="emoji">🛠️</div><h3>মিস্ত্রি ও স্থানীয় সেবা</h3>
+</div>
 
-  <div class="card"
-  style="background-image:url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=600')">
-    <h3>জরুরি তথ্য</h3>
-  </div>
+<div class="category" data-search="চাকরি job">
+ <div class="emoji">💼</div><h3>চাকরি</h3>
+</div>
 
-  <div class="card"
-  style="background-image:url('https://images.unsplash.com/photo-1557683316-973673baf926?w=600')">
-    <h3>হারানো ও খুজেপাওয়া</h3>
-  </div>
+<div class="category" data-search="রক্তদাতা blood donor">
+ <div class="emoji">🩸</div><h3>রক্তদাতা</h3>
+</div>
+
+<div class="category" data-search="কৃষি বাজার agriculture">
+ <div class="emoji">🌾</div><h3>কৃষি বাজার</h3>
+</div>
+
+<div class="category" data-search="গাড়ি ভাড়া vehicle rent">
+ <div class="emoji">🚗</div><h3>গাড়ি ভাড়া</h3>
+</div>
+
+<div class="category" data-search="জরুরি তথ্য emergency">
+ <div class="emoji">🚨</div><h3>জরুরি তথ্য</h3>
+</div>
+
+</div>
+
+<div class="panel">
+ <h2>🇧🇩 আমাদের লক্ষ্য</h2>
+ <p>বাংলাদেশের প্রতিটি জেলার মানুষের প্রয়োজনীয় সেবা, কেনাকাটা, চাকরি, যোগাযোগ ও তথ্য একই প্ল্যাটফর্মে পৌঁছে দেওয়া।</p>
+ <div id="userStatus">আপনি এখন অতিথি হিসেবে ব্রাউজ করছেন।</div>
+</div>
+
+<div class="panel">
+ <h2>⚙️ ডিজাইন কন্ট্রোল</h2>
+ <p>ওয়েবসাইটের ব্যাকগ্রাউন্ড ও ডিজাইন পরিবর্তনের প্রাথমিক Editor।</p>
+ <button class="btn red" onclick="openEditor()">ডিজাইন এডিট করুন</button>
+ <p class="notice">এই প্রাথমিক সংস্করণের ডিজাইন পরিবর্তন বর্তমান ব্রাউজারে সংরক্ষিত হবে। সব ব্যবহারকারীর জন্য প্রকাশের Admin ব্যবস্থা পরবর্তী ধাপে যুক্ত হবে।</p>
+</div>
 
 </main>
 
 <footer>
-  <h3>সবার আগে বাংলাদেশ (SAB)</h3>
-  <p>এক প্ল্যাটফর্মে বাংলাদেশের মানুষের সেবা।</p>
-  <p>© 2026 SAB. All Rights Reserved.</p>
+ <strong>সবার আগে বাংলাদেশ</strong><br>
+ SOBAR AGE BANGLADESH<br>
+ বাংলাদেশের মানুষের নিজস্ব প্ল্যাটফর্ম 🇧🇩<br>
+ <span>© 2026 SAB</span>
 </footer>
 
-<!-- SAB Supabase Connection -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!-- LOGIN MODAL -->
+<div class="modal" id="loginModal">
+ <div class="modal-box">
+  <h2>অ্যাকাউন্ট</h2>
+  <input id="email" type="email" placeholder="আপনার ইমেইল">
+  <input id="password" type="password" placeholder="পাসওয়ার্ড">
+  <button class="btn red" onclick="signUp()">নতুন অ্যাকাউন্ট</button>
+  <button class="btn" onclick="signIn()">লগইন</button>
+  <button class="btn" onclick="signOut()">লগআউট</button>
+  <button class="btn" onclick="closeModal('loginModal')">বন্ধ করুন</button>
+  <p id="authMessage" class="notice"></p>
+ </div>
+</div>
+
+<!-- DESIGN EDITOR -->
+<div class="modal" id="editorModal">
+ <div class="modal-box">
+  <h2>🎨 Design Editor</h2>
+  <label>ব্যাকগ্রাউন্ডের রং</label>
+  <input type="color" id="bgColor" value="#f4f8f6">
+  <label>প্রধান সবুজ রং</label>
+  <input type="color" id="greenColor" value="#006a4e">
+  <label>লাল রং</label>
+  <input type="color" id="redColor" value="#f42a41">
+  <label>নিজের ছবি দিয়ে ব্যাকগ্রাউন্ড</label>
+  <input type="file" id="backgroundImage" accept="image/*">
+  <button class="btn red" onclick="saveDesign()">পরিবর্তন সংরক্ষণ</button>
+  <button class="btn" onclick="resetDesign()">আগের ডিজাইন</button>
+  <button class="btn" onclick="closeModal('editorModal')">বন্ধ করুন</button>
+  <p class="notice">এটি আপাতত স্থানীয় Preview Editor। স্থায়ী Admin Design Editor পরবর্তী ধাপে Supabase Storage ও Admin Permissions-এর সঙ্গে যুক্ত হবে।</p>
+ </div>
+</div>
 
 <script>
-  const SAB_CONFIG = {
-    url: "https://prvskmaalplfylqwmvuh.supabase.co",
-    key: "sb_publishable_w4t5hJPinbCV0XEAT2qDDQ_oUgHrvUH"
-  };
+const SUPABASE_URL =
+'https://kqzzyzuqcfhnhzcxwzor.supabase.co';
 
-  window.SAB = window.supabase.createClient(
-    SAB_CONFIG.url,
-    SAB_CONFIG.key
-  );
+const SUPABASE_KEY =
+'sb_publishable_w4t5hJPinbCV0XEAT2qDDQ_oUgHrvUH';
 
-  console.log("SAB connection initialized");
+const db = window.supabase.createClient(
+ SUPABASE_URL,
+ SUPABASE_KEY
+);
+
+function openLogin(){
+ document.getElementById('loginModal').classList.add('show');
+}
+
+function openEditor(){
+ document.getElementById('editorModal').classList.add('show');
+}
+
+function closeModal(id){
+ document.getElementById(id).classList.remove('show');
+}
+
+async function signUp(){
+ const email=document.getElementById('email').value.trim();
+ const password=document.getElementById('password').value;
+
+ if(!email || password.length<6){
+  return authMsg('সঠিক ইমেইল ও কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন।');
+ }
+
+ const {error}=await db.auth.signUp({email,password});
+ authMsg(error ? error.message :
+ 'অ্যাকাউন্ট তৈরি হয়েছে। ইমেইল ভেরিফিকেশন প্রয়োজন হতে পারে।');
+}
+
+async function signIn(){
+ const email=document.getElementById('email').value.trim();
+ const password=document.getElementById('password').value;
+
+ const {data,error}=await db.auth.signInWithPassword({
+  email,password
+ });
+
+ if(error) return authMsg(error.message);
+
+ authMsg('লগইন সফল হয়েছে।');
+ updateUser(data.user);
+ closeModal('loginModal');
+}
+
+async function signOut(){
+ const {error}=await db.auth.signOut();
+ authMsg(error ? error.message : 'লগআউট হয়েছে।');
+ updateUser(null);
+}
+
+function authMsg(message){
+ document.getElementById('authMessage').textContent=message;
+}
+
+function updateUser(user){
+ const status=document.getElementById('userStatus');
+ status.textContent=user
+  ? 'লগইন: '+user.email
+  : 'আপনি এখন অতিথি হিসেবে ব্রাউজ করছেন।';
+}
+
+async function checkUser(){
+ const {data}=await db.auth.getSession();
+ updateUser(data.session?.user || null);
+}
+
+db.auth.onAuthStateChange((_event,session)=>{
+ updateUser(session?.user || null);
+});
+
+checkUser();
+
+function saveDesign(){
+ const bg=document.getElementById('bgColor').value;
+ const green=document.getElementById('greenColor').value;
+ const red=document.getElementById('redColor').value;
+
+ document.documentElement.style.setProperty('--bg',bg);
+ document.documentElement.style.setProperty('--green',green);
+ document.documentElement.style.setProperty('--red',red);
+
+ const file=document.getElementById('backgroundImage').files[0];
+
+ const save=(image)=>{
+  const design={bg,green,red,image};
+  try{
+   localStorage.setItem('sabDesign',JSON.stringify(design));
+   alert('ডিজাইন বর্তমান ব্রাউজারে সংরক্ষিত হয়েছে।');
+  }catch(e){
+   alert('ছবিটি অনেক বড়। ছোট ছবি ব্যবহার করুন।');
+  }
+ };
+
+ if(file){
+  const reader=new FileReader();
+  reader.onload=e=>save(e.target.result);
+  reader.readAsDataURL(file);
+ }else{
+  save('');
+ }
+}
+
+function loadDesign(){
+ try{
+  const d=JSON.parse(localStorage.getItem('sabDesign'));
+  if(!d)return;
+  document.documentElement.style.setProperty('--bg',d.bg);
+  document.documentElement.style.setProperty('--green',d.green);
+  document.documentElement.style.setProperty('--red',d.red);
+  if(d.image){
+   document.body.style.backgroundImage=`url("${d.image}")`;
+   document.body.style.backgroundSize='cover';
+   document.body.style.backgroundAttachment='fixed';
+  }
+ }catch(e){}
+}
+
+function resetDesign(){
+ localStorage.removeItem('sabDesign');
+ document.body.style.backgroundImage='';
+ document.body.style.backgroundColor='';
+ document.documentElement.style.setProperty('--bg','#f4f8f6');
+ document.documentElement.style.setProperty('--green','#006a4e');
+ document.documentElement.style.setProperty('--red','#f42a41');
+ alert('আগের ডিজাইন ফিরিয়ে আনা হয়েছে।');
+}
+
+loadDesign();
+
+function searchItems(){
+ const q=document.getElementById('searchInput').value.toLowerCase().trim();
+ document.querySelectorAll('.category').forEach(card=>{
+  card.style.display=card.dataset.search.toLowerCase().includes(q) ||
+  card.innerText.toLowerCase().includes(q) ? '' : 'none';
+ });
+ document.getElementById('categories').scrollIntoView({behavior:'smooth'});
+}
+
+function showCategory(type){
+ if(type==='shopping'){
+  alert('কেনাকাটা বিভাগ নির্বাচিত হয়েছে। পণ্যের তালিকা সংযোগ পরবর্তী ধাপে হবে।');
+ }else{
+  openLogin();
+ }
+}
+
+let english=false;
+function toggleLanguage(){
+ english=!english;
+ document.getElementById('heroTitle').textContent=
+  english?'Sobar Age Bangladesh':'সবার আগে বাংলাদেশ';
+ document.getElementById('heroText').textContent=
+  english?'Bangladesh’s own digital platform for its people.':
+  'বাংলাদেশের মানুষের জন্য বাংলাদেশের নিজস্ব ডিজিটাল প্ল্যাটফর্ম।';
+ document.getElementById('searchInput').placeholder=
+  english?'What are you looking for?':'আপনি কী খুঁজছেন?';
+}
 </script>
-
-<!-- SAB DYNAMIC PAGE SYSTEM v1 -->
-<style>
-  #sab-page-root {
-    display: none;
-    padding: 18px 15px 30px;
-    background: #f4f6fa;
-    min-height: 65vh;
-  }
-
-  #sab-page-root .sab-back {
-    background: #102b50;
-    color: white;
-    border: 0;
-    border-radius: 9px;
-    padding: 11px 18px;
-    font-size: 15px;
-    cursor: pointer;
-  }
-
-  #sab-page-root .sab-page-card {
-    background: white;
-    border-radius: 14px;
-    padding: 19px;
-    margin-top: 16px;
-    box-shadow: 0 3px 12px #0000000c;
-  }
-
-  #sab-page-root h2 {
-    color: #102b50;
-    margin: 15px 0 8px;
-  }
-
-  #sab-page-root p {
-    color: #667085;
-    line-height: 1.7;
-  }
-
-  #sab-page-root .sab-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 9px;
-    margin-top: 15px;
-  }
-
-  #sab-page-root .sab-tag {
-    background: #eaf0f8;
-    color: #102b50;
-    padding: 9px 13px;
-    border-radius: 20px;
-    font-size: 13px;
-  }
-
-  .card {
-    cursor: pointer;
-    transition: transform .2s, box-shadow .2s;
-  }
-
-  .card:focus {
-    outline: 3px solid #ff9b38;
-    outline-offset: 3px;
-  }
-
-  .card:active {
-    transform: scale(.97);
-  }
-
-  #sab-home-search {
-    margin-top: 10px;
-  }
-</style>
-
-<div id="sab-page-root"></div>
-
-<script>
-(function () {
-  "use strict";
-
-  const pages = [
-    {
-      name: "কেনাকাটা",
-      slug: "shopping",
-      description: "বাংলাদেশের বিভিন্ন বিক্রেতার পণ্য এক জায়গায় খুঁজে দেখুন।",
-      tags: ["ইলেকট্রনিক্স", "পোশাক", "খাদ্যপণ্য", "ঘর ও আসবাব", "অন্যান্য"]
-    },
-    {
-      name: "বিক্রি",
-      slug: "sell",
-      description: "নিজের পণ্য প্রকাশ করে ক্রেতাদের কাছে পৌঁছে দিন।",
-      tags: ["নতুন পণ্য", "ব্যবহৃত পণ্য", "দোকান", "আমার পণ্য"]
-    },
-    {
-      name: "টিউশনি",
-      slug: "tuition",
-      description: "শিক্ষার্থী ও শিক্ষকদের জন্য টিউশনির সুযোগ খুঁজুন।",
-      tags: ["শিক্ষক খুঁজুন", "টিউশনি খুঁজুন", "অনলাইন টিউশনি", "ক্লাসভিত্তিক"]
-    },
-    {
-      name: "বাসা ভাড়া",
-      slug: "rent",
-      description: "বাংলাদেশের বিভিন্ন এলাকার বাসা ও ফ্ল্যাট ভাড়ার তথ্য।",
-      tags: ["ফ্ল্যাট", "পরিবারের বাসা", "ব্যাচেলর", "সাবলেট", "বাসা পোস্ট করুন"]
-    },
-    {
-      name: "মুসলিম পাত্র-পাত্রী",
-      slug: "marriage",
-      description: "বিয়ের উদ্দেশ্যে উপযুক্ত পাত্র-পাত্রী খোঁজার ব্যবস্থা।",
-      tags: ["পাত্র খুঁজুন", "পাত্রী খুঁজুন", "বায়োডাটা"]
-    },
-    {
-      name: "মিস্ত্রি, ইলেকট্রিশিয়ান ও স্থানীয় সেবা",
-      slug: "services",
-      description: "আপনার এলাকার দক্ষ কারিগর ও সেবাদাতা খুঁজুন।",
-      tags: ["ইলেকট্রিশিয়ান", "প্লাম্বার", "রাজমিস্ত্রি", "এসি সার্ভিস", "অন্যান্য"]
-    },
-    {
-      name: "চাকরি",
-      slug: "jobs",
-      description: "চাকরির বিজ্ঞপ্তি খুঁজুন এবং চাকরির তথ্য প্রকাশ করুন।",
-      tags: ["সরকারি চাকরি", "বেসরকারি চাকরি", "পার্টটাইম", "চাকরি পোস্ট"]
-    },
-    {
-      name: "রক্তদাতা",
-      slug: "blood",
-      description: "রক্তদাতা খুঁজতে এবং রক্তদানের অনুরোধ জানাতে পারবেন।",
-      tags: ["রক্তদাতা খুঁজুন", "রক্তের অনুরোধ", "জেলা", "রক্তের গ্রুপ"]
-    },
-    {
-      name: "গাড়ি ভাড়া",
-      slug: "vehicles",
-      description: "যাতায়াত ও মালামাল পরিবহনের জন্য গাড়ির তথ্য খুঁজুন।",
-      tags: ["কার", "মাইক্রোবাস", "পিকআপ", "অন্যান্য"]
-    },
-    {
-      name: "জরুরি তথ্য",
-      slug: "emergency",
-      description: "প্রয়োজনীয় জরুরি সেবা ও যোগাযোগের তথ্য।",
-      tags: ["ফায়ার সার্ভিস", "হাসপাতাল", "অ্যাম্বুলেন্স", "পুলিশ", "জাতীয় জরুরি সেবা"]
-    },
-    {
-      name: "হারানো ও খুজেপাওয়া",
-      slug: "lost-found",
-      description: "হারানো ও পাওয়া জিনিসের তথ্য প্রকাশ ও খুঁজে দেখুন।",
-      tags: ["হারানো জিনিস", "পাওয়া জিনিস", "ঘোষণা"]
-    }
-  ];
-
-  const root = document.getElementById("sab-page-root");
-  const cards = document.querySelectorAll(".grid .card");
-  const homeElements = [
-    document.querySelector(".search"),
-    document.querySelector(".intro"),
-    document.querySelector(".grid")
-  ];
-
-  if (!root || cards.length === 0) {
-    console.error("SAB page system: homepage elements not found.");
-    return;
-  }
-
-  function goHome() {
-    location.hash = "/";
-  }
-
-  function openPage(page) {
-    location.hash = "/category/" + page.slug;
-  }
-
-  function renderPage() {
-    const route = location.hash.replace(/^#\/?/, "");
-    const match = route.match(/^category\/([a-z-]+)$/);
-
-    if (!match) {
-      root.style.display = "none";
-      homeElements.forEach(el => {
-        if (el) el.style.display = "";
-      });
-      return;
-    }
-
-    const page = pages.find(item => item.slug === match[1]);
-
-    if (!page) {
-      goHome();
-      return;
-    }
-
-    homeElements.forEach(el => {
-      if (el) el.style.display = "none";
-    });
-
-    root.style.display = "block";
-
-    root.innerHTML = `
-      <button class="sab-back" id="sab-back-home">
-        ← হোমপেজে ফিরে যান
-      </button>
-
-      <div class="sab-page-card">
-        <small>SAB / বিভাগ</small>
-        <h2>${page.name}</h2>
-        <p>${page.description}</p>
-
-        <h3>এই বিভাগের সেবাসমূহ</h3>
-
-        <div class="sab-tags">
-          ${page.tags.map(tag =>
-            `<span class="sab-tag">${tag}</span>`
-          ).join("")}
-        </div>
-      </div>
-
-      <div class="sab-page-card">
-        <h3>আরও সুবিধা আসছে</h3>
-        <p>
-          এই বিভাগের পোস্ট, সার্চ, ফিল্টার,
-          নতুন পোস্ট প্রকাশ, ছবি ও ভিডিও আপলোড
-          এবং ব্যবহারকারীর কার্যক্রম পরবর্তী
-          উন্নয়ন ধাপে যুক্ত হবে।
-        </p>
-      </div>
-    `;
-
-    document.getElementById("sab-back-home")
-      .addEventListener("click", goHome);
-
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
-
-  cards.forEach(card => {
-    const heading = card.querySelector("h3");
-    if (!heading) return;
-
-    const page = pages.find(item =>
-      item.name === heading.textContent.trim()
-    );
-
-    if (!page) return;
-
-    card.setAttribute("role", "link");
-    card.setAttribute("tabindex", "0");
-    card.setAttribute("aria-label", page.name + " বিভাগ খুলুন");
-
-    card.addEventListener("click", () => openPage(page));
-
-    card.addEventListener("keydown", event => {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        openPage(page);
-      }
-    });
-  });
-
-  const searchInput = document.querySelector(
-    '.search input[type="search"]'
-  );
-
-  
-  // SAB SMART PARTIAL SEARCH
-  function normalizeSearchText(value) {
-    return value
-      .toLocaleLowerCase("bn")
-      .normalize("NFKC")
-      .replace(/[\s\p{P}\p{S}]/gu, "");
-  }
-
-  // Search letters must appear in the same order,
-  // but they do not need to be next to each other.
-  function smartMatch(title, query) {
-    const text = Array.from(normalizeSearchText(title));
-    const search = Array.from(normalizeSearchText(query));
-
-    if (search.length === 0) return true;
-
-    let position = 0;
-
-    for (const letter of search) {
-      const found = text.indexOf(letter, position);
-
-      if (found === -1) return false;
-
-      position = found + 1;
-    }
-
-    return true;
-  }
-
-  if (searchInput) {
-    searchInput.addEventListener("input", () => {
-      const query = searchInput.value.trim();
-
-      cards.forEach(card => {
-        const title = card.textContent.trim();
-
-        card.style.display =
-          smartMatch(title, query) ? "" : "none";
-      });
-    });
-  }
-  // END SAB SMART SEARCH
-
-
-  window.addEventListener("hashchange", renderPage);
-
-  renderPage();
-
-  console.log("SAB Dynamic Page System initialized.");
-})();
-</script>
-<!-- END SAB DYNAMIC PAGE SYSTEM -->
 
 </body>
 </html>
